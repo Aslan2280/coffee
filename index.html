@@ -405,6 +405,30 @@
     .dish-body h3{font-size:12.5px}
     .dish-price{font-size:11.5px}
   }
+
+  /* ---------- cookie-баннер ---------- */
+  .cookie{
+    position:fixed;left:16px;right:16px;bottom:16px;z-index:60;margin:0 auto;max-width:720px;
+    background:rgba(29,22,18,.94);color:var(--paper);border-radius:18px;
+    padding:18px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.7);backdrop-filter:blur(10px);
+    transform:translateY(140%);transition:transform .6s var(--ease-out);
+  }
+  .cookie.show{transform:none}
+  .cookie p{flex:1 1 320px;font-size:13px;line-height:1.55;color:rgba(250,247,242,.82);margin:0}
+  .cookie a{color:#e88a5c;text-decoration:underline;text-underline-offset:3px}
+  .cookie-actions{display:flex;gap:8px;flex-shrink:0}
+  .cookie .btn{height:40px;padding:0 18px;font-size:12.5px}
+  .cookie .btn-primary{background:var(--paper);color:var(--ink)}
+  .cookie .btn-primary:hover{background:#fff}
+  .cookie .btn-secondary{border-color:rgba(250,247,242,.3);background:transparent;color:var(--paper)}
+  .cookie .btn-secondary:hover{border-color:var(--paper);background:rgba(255,255,255,.08)}
+  @media (max-width:560px){
+    .cookie{left:10px;right:10px;bottom:10px;padding:14px 16px;gap:12px;border-radius:16px}
+    .cookie p{font-size:12px;flex-basis:100%}
+    .cookie-actions{width:100%}
+    .cookie .btn{flex:1}
+  }
 </style>
 </head>
 <body>
@@ -471,15 +495,15 @@
 
       <div class="collage" id="collage" aria-label="Напитки Balance Coffee">
         <figure class="ph ph-main" data-depth="14" data-rot="-2">
-          <img src="assets/cappuccino.webp" alt="Капучино с латте-артом">
+          <img src="assets/cappuccino.jpg" alt="Капучино с латте-артом">
           <figcaption class="tag"><b>Капучино</b><span>250 ₽</span></figcaption>
         </figure>
         <figure class="ph ph-a" data-depth="26" data-rot="3">
-          <img src="assets/bumble.webp" alt="Бамбл апельсин на соке">
+          <img src="assets/bumble.png" alt="Бамбл апельсин на соке">
           <figcaption class="tag"><b>Бамбл</b><span>330 ₽</span></figcaption>
         </figure>
         <figure class="ph ph-b" data-depth="34" data-rot="-4">
-          <img src="assets/matcha.webp" alt="Матча-латте">
+          <img src="assets/matcha.png" alt="Матча-латте">
           <figcaption class="tag"><b>Матча-латте</b><span>340 ₽</span></figcaption>
         </figure>
         <div class="ph-badge" aria-hidden="true">
@@ -550,10 +574,10 @@
   <!-- ГАЛЕРЕЯ -->
   <div class="gallery" aria-hidden="true">
     <div class="gal-row">
-      <img src="assets/cappuccino.webp" alt=""><img src="assets/raf.webp" alt=""><img src="assets/bumble.webp" alt=""><img src="assets/waffle.webp" alt=""><img src="assets/matcha.webp" alt=""><img src="assets/croissant-almond.webp" alt=""><img src="assets/espresso.webp" alt=""><img src="assets/breakfast-balance.webp" alt="">
+      <img src="assets/cappuccino.jpg" alt=""><img src="assets/raf.png" alt=""><img src="assets/bumble.png" alt=""><img src="assets/waffle.png" alt=""><img src="assets/matcha.png" alt=""><img src="assets/croissant-almond.png" alt=""><img src="assets/espresso.jpg" alt=""><img src="assets/breakfast-balance.png" alt="">
     </div>
     <div class="gal-row rev">
-      <img src="assets/ice-latte.webp" alt=""><img src="assets/syrniki.webp" alt=""><img src="assets/flatwhite.webp" alt=""><img src="assets/cake.webp" alt=""><img src="assets/ice-matcha.webp" alt=""><img src="assets/brioche.webp" alt=""><img src="assets/latte.webp" alt=""><img src="assets/roti.webp" alt="">
+      <img src="assets/ice-latte.png" alt=""><img src="assets/syrniki.png" alt=""><img src="assets/flatwhite.jpg" alt=""><img src="assets/cake.jpg" alt=""><img src="assets/ice-matcha.png" alt=""><img src="assets/brioche.png" alt=""><img src="assets/latte.jpg" alt=""><img src="assets/roti.png" alt="">
     </div>
   </div>
 
@@ -666,42 +690,49 @@
 </footer>
 </div>
 
+<div class="cookie" id="cookieBanner" role="dialog" aria-label="Уведомление о cookie">
+  <p>Мы используем файлы cookie, чтобы сайт работал стабильно и был удобнее. Продолжая пользоваться сайтом, вы соглашаетесь на их использование. <a href="https://yandex.ru/support/common/legal/cookies.html" target="_blank" rel="noopener">Подробнее</a></p>
+  <div class="cookie-actions">
+    <button class="btn btn-secondary" type="button" id="cookieDecline">Только необходимые</button>
+    <button class="btn btn-primary" type="button" id="cookieAccept">Принять</button>
+  </div>
+
 <script>
 (() => {
   const MENU = {
     drinks: [
-      { name: "Эспрессо классик / спешл", price: "230 / 280 ₽", img: "espresso.webp" },
-      { name: "Фильтр-кофе классик", price: "250 / 280 / 350 ₽", img: "filter.webp" },
-      { name: "Капучино 200 / 300 мл", price: "250 / 290 ₽", img: "cappuccino.webp" },
-      { name: "Американо", price: "240 / 290 ₽", img: "americano.webp" },
-      { name: "Воронка V-60", price: "290 ₽", img: "v60.webp" },
-      { name: "Флэт Уайт", price: "260 ₽", img: "flatwhite.webp" },
-      { name: "Латте", price: "290 / 360 ₽", img: "latte.webp" },
-      { name: "Раф", price: "380 ₽", img: "raf.webp" },
-      { name: "Раф малина", price: "420 ₽", img: "raf-raspberry.webp" },
-      { name: "Матча-латте", price: "340 / 430 ₽", img: "matcha.webp" },
-      { name: "Айс матча-латте", price: "340 / 430 ₽", img: "ice-matcha.webp" },
-      { name: "Бамбл апельсин на соке", price: "330 / 430 ₽", img: "bumble.webp" },
-      { name: "Айс-латте", price: "290 / 360 ₽", img: "ice-latte.webp" },
-      { name: "Какао", price: "240 / 290 ₽", img: "cocoa.webp" }
+      { name: "Эспрессо классик / спешл", price: "230 / 280 ₽", img: "espresso.jpg" },
+      { name: "Фильтр-кофе классик", price: "250 / 280 / 350 ₽", img: "filter.jpg" },
+      { name: "Капучино 200 / 300 мл", price: "250 / 290 ₽", img: "cappuccino.jpg" },
+      { name: "Американо", price: "240 / 290 ₽", img: "americano.jpg" },
+      { name: "Воронка V-60", price: "290 ₽", img: "v60.jpg" },
+      { name: "Флэт Уайт", price: "260 ₽", img: "flatwhite.jpg" },
+      { name: "Латте", price: "290 / 360 ₽", img: "latte.jpg" },
+      { name: "Раф", price: "380 ₽", img: "raf.png" },
+      { name: "Раф малина", price: "420 ₽", img: "raf-raspberry.png" },
+      { name: "Матча-латте", price: "340 / 430 ₽", img: "matcha.png" },
+      { name: "Айс матча-латте", price: "340 / 430 ₽", img: "ice-matcha.png" },
+      { name: "Бамбл апельсин на соке", price: "330 / 430 ₽", img: "bumble.png" },
+      { name: "Айс-латте", price: "290 / 360 ₽", img: "ice-latte.png" },
+      { name: "Какао", price: "240 / 290 ₽", img: "cocoa.jpg" }
     ],
     breakfast: [
-      { name: "Завтрак Balance", price: "580 ₽", img: "breakfast-balance.webp" },
-      { name: "Белковый завтрак", price: "580 ₽", img: "breakfast-protein.webp" },
-      { name: "Фермерский завтрак", price: "520 ₽", img: "breakfast-farm.webp" },
-      { name: "Роти с сёмгой, авокадо и творожным сыром", price: "520 ₽", img: "roti.webp" },
-      { name: "Бриошь с сёмгой, яйцом и гуакамоле", price: "590 ₽", img: "brioche.webp" },
-      { name: "Овсяная каша с бананом и миндальной пастой", price: "250 ₽", img: "porridge.webp" },
-      { name: "Венская вафля с шоколадом, бананом и ягодами", price: "420 ₽", img: "waffle.webp" },
-      { name: "Сырники со сметаной", price: "400 ₽", img: "syrniki.webp" },
-      { name: "Гранола с йогуртом, манго и семенами чиа", price: "360 ₽", img: "granola.webp" }
+      { name: "Завтрак Balance", price: "580 ₽", img: "breakfast-balance.png" },
+      { name: "Белковый завтрак", price: "580 ₽", img: "breakfast-protein.png" },
+      { name: "Фермерский завтрак", price: "520 ₽", img: "breakfast-farm.png" },
+      { name: "Роти с сёмгой, авокадо и творожным сыром", price: "520 ₽", img: "roti.png" },
+      { name: "Бриошь с сёмгой, яйцом и гуакамоле", price: "590 ₽", img: "brioche.png" },
+      { name: "Овсяная каша с бананом и миндальной пастой", price: "250 ₽", img: "porridge.png" },
+      { name: "Венская вафля с шоколадом, бананом и ягодами", price: "420 ₽", img: "waffle.png" },
+      { name: "Сырники со сметаной", price: "400 ₽", img: "syrniki.png" },
+      { name: "Гранола с йогуртом, манго и семенами чиа", price: "360 ₽", img: "granola.png" }
     ],
     desserts: [
-      { name: "Шоколадный торт", price: "350 ₽", img: "cake.webp" },
-      { name: "Пирожное картошка", price: "210 ₽", img: "potato.webp" },
-      { name: "Японский рулет", price: "320 ₽", img: "roll.webp" },
-      { name: "Круассан миндальный", price: "330 ₽", img: "croissant-almond.webp" },
-      { name: "Круассан смородина-ваниль", price: "330 ₽", img: "croissant-currant.webp" }
+      { name: "Шоколадный торт", price: "350 ₽", img: "cake.jpg" },
+      { name: "Пирожное картошка", price: "210 ₽", img: "potato.jpg" },
+      { name: "Японский рулет", price: "320 ₽", img: "roll.png" },
+      { name: "Круассан миндальный", price: "330 ₽", img: "croissant-almond.png" },
+      { name: "Круассан смородина-ваниль", price: "330 ₽", img: "croissant-currant.png" }
     ]
   }
 
@@ -819,6 +850,28 @@
     })
   }
 
+
+  /* cookie-баннер */
+  const cookieBanner = document.getElementById("cookieBanner")
+  const hasCookieChoice = () => {
+    try { return localStorage.getItem("bc_cookie_choice") } catch (e) { return document.cookie.includes("bc_cookie_choice=") ? "1" : null }
+  }
+  const saveCookieChoice = (value) => {
+    try { localStorage.setItem("bc_cookie_choice", value) } catch (e) {}
+    document.cookie = "bc_cookie_choice=" + value + "; max-age=31536000; path=/; SameSite=Lax"
+  }
+  if (cookieBanner && !hasCookieChoice()) {
+    setTimeout(() => cookieBanner.classList.add("show"), 1400)
+  }
+  const closeCookies = (value) => {
+    saveCookieChoice(value)
+    if (cookieBanner) cookieBanner.classList.remove("show")
+  }
+  const acceptBtn = document.getElementById("cookieAccept")
+  const declineBtn = document.getElementById("cookieDecline")
+  if (acceptBtn) acceptBtn.addEventListener("click", () => closeCookies("accepted"))
+  if (declineBtn) declineBtn.addEventListener("click", () => closeCookies("essential"))
+
   /* плавные якоря */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener("click", e => {
@@ -832,6 +885,9 @@
   })
 })()
 </script>
+
+</div>
+
 </body>
 </html>
 
