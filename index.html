@@ -1,0 +1,756 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Coffee — кофейня в Нальчике</title>
+<meta name="description" content="Balance Coffee — кофейня в Нальчике. Эспрессо, фильтр, капучино, матча, завтраки и десерты. Ежедневно с 8:00 до 23:00.">
+<!-- Дизайн и разработка: Hoover_Nsaii -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik+Mono+One&family=Comfortaa:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0,0&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf7f2;
+    --paper-2:#f3ede4;
+    --surface:#ffffff;
+    --ink:#231b15;
+    --ink-2:#6e5f52;
+    --ink-3:#9b8c7f;
+    --line:rgba(35,27,21,.11);
+    --line-strong:rgba(35,27,21,.22);
+    --accent:#a84d27;
+    --accent-2:#c2603a;
+    --accent-soft:#f2e2d6;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(35,27,21,.05), 0 18px 40px -22px rgba(35,27,21,.35);
+    --shadow-big:0 2px 4px rgba(35,27,21,.05), 0 34px 70px -30px rgba(35,27,21,.5);
+    --ease:cubic-bezier(.22,.75,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Comfortaa",system-ui,sans-serif;font-size:15px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased;user-select:none}
+
+  /* ---------- фон: водяной знак Hoover_Nsaii ---------- */
+  .watermark{
+    position:fixed;inset:-40%;z-index:0;pointer-events:none;user-select:none;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:120px 90px;place-content:center;
+    transform:rotate(-22deg);opacity:.04;
+    font-family:"Rubik Mono One",sans-serif;font-size:30px;letter-spacing:.02em;
+    white-space:nowrap;color:var(--ink);
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* ---------- курсор-подсветка ---------- */
+  .cursor{position:fixed;z-index:2;width:280px;height:280px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(194,96,58,.10),transparent 65%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .4s var(--ease);mix-blend-mode:multiply}
+
+  /* ---------- шапка ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:40;border-bottom:1px solid transparent;
+    transition:background .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s}
+  header.scrolled{background:rgba(250,247,242,.82);backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
+  .head-in{max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;transition:padding .35s var(--ease)}
+  header.scrolled .head-in{padding:12px 32px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo img{height:42px;width:auto;transition:height .35s var(--ease)}
+  header.scrolled .logo img{height:36px}
+  .logo span{font-size:11px;font-weight:600;color:var(--ink-3);padding-left:12px;border-left:1px solid var(--line);letter-spacing:.04em}
+  nav.main{display:flex;gap:30px}
+  nav.main a{font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;position:relative;padding:4px 0;transition:color .25s}
+  nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  nav.main a:hover{color:var(--ink)}
+  nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;
+    border-radius:12px;border:1px solid transparent;font-family:"Comfortaa",sans-serif;font-size:14px;font-weight:600;
+    text-decoration:none;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;
+    transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .2s var(--ease),box-shadow .25s var(--ease)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-primary{background:var(--ink);color:var(--paper);box-shadow:0 10px 24px -14px rgba(35,27,21,.7)}
+  .btn-primary:hover{background:#3a2c22;box-shadow:0 16px 30px -14px rgba(35,27,21,.8);transform:translateY(-2px)}
+  .btn-secondary{border-color:var(--line-strong);background:rgba(255,255,255,.5);color:var(--ink)}
+  .btn-secondary:hover{border-color:var(--ink);background:#fff;transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:0 12px 26px -14px rgba(168,77,39,.85)}
+  .btn-accent:hover{background:var(--accent-2);transform:translateY(-2px)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn .tg-ico{width:18px;height:18px;color:#e88a5c}
+  .btn-accent .tg-ico{color:#fff}
+  .cta .btn-primary .tg-ico{color:var(--accent)}
+  .mobile-menu .tg-ico{color:var(--accent)}
+  .btn .arr{font-size:18px;transition:transform .3s var(--ease)}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  .burger{display:none;width:46px;height:46px;border:1px solid var(--line-strong);border-radius:12px;background:rgba(255,255,255,.5);cursor:pointer;align-items:center;justify-content:center}
+  .burger .ms{font-size:22px}
+  .mobile-menu{position:fixed;inset:0;z-index:39;background:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:32px;
+    opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+  .mobile-menu.open{opacity:1;pointer-events:auto}
+  .mobile-menu a{font-family:"Nunito",sans-serif;font-weight:800;font-size:30px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);transform:translateY(12px);opacity:0;transition:transform .5s var(--ease-out),opacity .5s var(--ease-out)}
+  .mobile-menu.open a{transform:none;opacity:1}
+  .mobile-menu.open a:nth-child(2){transition-delay:.05s}
+  .mobile-menu.open a:nth-child(3){transition-delay:.1s}
+  .mobile-menu.open a:nth-child(4){transition-delay:.15s}
+  .mobile-menu .btn{margin-top:26px;align-self:flex-start;font-family:"Comfortaa",sans-serif;font-size:14px}
+
+  /* ---------- общее ---------- */
+  .container{max-width:1280px;margin:0 auto;padding:0 32px}
+  .balance{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-2)}
+  .balance::before{content:"";width:60px;height:9px;flex:none;
+    background:
+      linear-gradient(var(--ink-3),var(--ink-3)) left 50%/22px 1px no-repeat,
+      linear-gradient(var(--ink-3),var(--ink-3)) right 50%/22px 1px no-repeat,
+      radial-gradient(circle at center,var(--accent) 0 2px,transparent 2.5px);
+  }
+  h1,h2{font-family:"Nunito",sans-serif;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+  h2{font-size:clamp(32px,4.4vw,58px);line-height:1.04}
+  h3{font-family:"Comfortaa",sans-serif;font-weight:600;letter-spacing:-.01em}
+  .lead{color:var(--ink-2);font-size:16px;line-height:1.68;max-width:46ch;text-wrap:pretty}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle,rgba(240,205,175,.55),rgba(240,205,175,0) 65%);pointer-events:none}
+  .hero-word{
+    position:absolute;left:50%;bottom:-4.5vw;transform:translateX(-50%);z-index:0;pointer-events:none;user-select:none;
+    font-family:"Nunito",sans-serif;font-weight:900;font-size:24vw;line-height:.8;white-space:nowrap;letter-spacing:-.04em;
+    color:transparent;-webkit-text-stroke:1.5px rgba(35,27,21,.09);
+  }
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;width:100%}
+  .hero-copy h1{font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.035em}
+  .hero-copy h1 .accent{color:var(--accent);font-weight:900}
+  .hero-copy .lead{margin:26px 0 34px;max-width:470px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .meta-line{margin-top:30px;font-size:13px;color:var(--ink-3);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .meta-line span{display:inline-flex;align-items:center;gap:8px}
+  .meta-line i{width:4px;height:4px;border-radius:50%;background:var(--ink-3);display:inline-block}
+  .meta-line .ms{font-size:16px;color:var(--accent)}
+
+  /* появление */
+  .up{opacity:0;transform:translateY(28px);animation:up .9s var(--ease-out) forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  /* коллаж */
+  .collage{position:relative;height:min(620px,72vh);min-height:460px;perspective:1200px}
+  .ph{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-big);will-change:transform;transition:box-shadow .4s var(--ease)}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+  .ph:hover img{transform:scale(1.05)}
+  .ph .tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:10px;padding:7px 11px;display:flex;gap:10px;align-items:baseline;font-size:12px;box-shadow:0 6px 18px -10px rgba(35,27,21,.4)}
+  .ph .tag b{font-weight:700}
+  .ph .tag span{font-family:"Rubik Mono One",sans-serif;font-size:10px;color:var(--accent)}
+  .ph-main{left:4%;top:6%;width:56%;height:78%;z-index:2;transform:rotate(-2deg)}
+  .ph-main .tag{left:auto;right:14px}
+  .ph-a{right:0;top:0;width:38%;height:34%;z-index:3;transform:rotate(3deg)}
+  .ph-b{right:6%;bottom:2%;width:38%;height:40%;z-index:4;transform:rotate(-4deg)}
+  .ph-badge{position:absolute;left:-14px;bottom:4%;z-index:5;width:132px;height:132px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center}
+  .ph-badge svg{width:100%;height:100%;animation:spin 22s linear infinite}
+  .ph-badge .core{position:absolute;inset:0;display:grid;place-items:center;font-family:"Nunito",sans-serif;font-weight:900;font-size:24px;color:var(--accent)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+  .scroll-hint i{width:1px;height:36px;background:linear-gradient(var(--ink-3),transparent);animation:drop 2.2s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- бегущая строка ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;padding:18px 0;position:relative;z-index:2}
+  .marquee-track{display:flex;gap:44px;width:max-content;white-space:nowrap;animation:marquee 19s linear infinite}
+    .marquee span{font-family:"Nunito",sans-serif;font-weight:800;font-size:clamp(19px,2.1vw,28px);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:44px;color:var(--ink)}
+  .marquee em{font-style:normal;color:var(--accent)}
+  .marquee b{font-family:"Comfortaa",sans-serif;font-weight:500;font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- манифест ---------- */
+  .statement{padding:96px 0 28px;text-align:center;position:relative;z-index:2}
+  .statement .big{font-family:"Nunito",sans-serif;font-weight:800;font-size:clamp(28px,3.9vw,54px);line-height:1.08;letter-spacing:-.035em;max-width:980px;margin:0 auto;text-wrap:balance}
+  .statement .big em{font-style:normal;color:var(--accent)}
+  .statement .small{margin-top:18px;font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+
+  /* ---------- секции ---------- */
+  section.block{padding:110px 0;position:relative;z-index:2}
+  .sec-top{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:end;margin-bottom:54px}
+  .sec-top .lead{justify-self:end}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong)}
+  .fact{padding:34px 26px 10px;border-left:1px solid var(--line);position:relative}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact .n{font-family:"Rubik Mono One",sans-serif;font-size:12px;color:var(--accent)}
+  .fact h3{font-size:19px;margin:40px 0 10px}
+  .fact p{color:var(--ink-2);font-size:14px;line-height:1.6}
+  .fact::after{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:var(--accent);transition:width .7s var(--ease-out)}
+  .fact.in::after,.facts.in .fact::after{width:100%}
+  .fact:nth-child(2)::after{transition-delay:.1s}.fact:nth-child(3)::after{transition-delay:.2s}.fact:nth-child(4)::after{transition-delay:.3s}
+
+  /* галерея */
+  .gallery{overflow:hidden;padding:8px 0 0;position:relative;z-index:2}
+  .gal-row{display:flex;gap:18px;width:max-content;animation:marquee 36s linear infinite;margin-bottom:18px}
+  .gal-row.rev{animation-direction:reverse;animation-duration:42s}
+    .gallery img{height:clamp(170px,20vw,260px);width:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .5s var(--ease)}
+  .gallery img:hover{transform:scale(1.03)}
+
+  /* ---------- меню ---------- */
+  .menu-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:var(--shadow)}
+  .tab{border:0;background:transparent;border-radius:10px;height:42px;padding:0 22px;cursor:pointer;font-family:"Comfortaa",sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);
+    transition:background .25s var(--ease),color .25s var(--ease)}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .dish{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;
+    transition:transform .45s var(--ease-out),box-shadow .45s var(--ease),border-color .3s;animation:dish .5s var(--ease-out) both}
+  @keyframes dish{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+  .dish:hover{transform:translateY(-8px);box-shadow:var(--shadow-big);border-color:var(--line-strong)}
+  .dish-img{aspect-ratio:1/1;background:#fff;overflow:hidden;position:relative}
+  .dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+  .dish:hover .dish-img img{transform:scale(1.07)}
+  .dish-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .dish-body h3{font-size:14px;line-height:1.4;font-weight:600}
+  .dish-price{font-family:"Rubik Mono One",sans-serif;font-size:12px;color:var(--accent);margin-top:auto}
+
+  /* ---------- тёмный CTA ---------- */
+  .cta{position:relative;overflow:hidden;background:#1d1612;color:var(--paper);border-radius:28px;padding:clamp(34px,5vw,72px);display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;border:1px solid rgba(250,247,242,.08)}
+  .cta::after{content:"Hoover_Nsaii";position:absolute;right:-6px;bottom:-26px;pointer-events:none;font-family:"Nunito",sans-serif;font-weight:900;font-size:clamp(34px,7vw,104px);letter-spacing:-.03em;color:rgba(250,247,242,.06);white-space:nowrap}
+  .cta .balance{color:rgba(250,247,242,.65)}
+  .cta .balance::before{filter:brightness(2.2)}
+  .cta h2{color:var(--paper);margin-bottom:16px}
+  .cta h2 em{font-style:normal;color:#e88a5c}
+  .cta .lead{color:rgba(250,247,242,.7);margin-bottom:28px;max-width:540px}
+  .cta .btn-primary{background:var(--paper);color:var(--ink);box-shadow:none}
+  .cta .btn-primary:hover{background:#fff}
+  .cta .btn-secondary{border-color:rgba(250,247,242,.25);background:transparent;color:var(--paper)}
+  .cta .btn-secondary:hover{border-color:var(--paper);background:rgba(255,255,255,.06)}
+  .cta-side{position:relative;z-index:1;display:flex;flex-direction:column}
+  .cta-row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(250,247,242,.14);font-size:14px}
+  .cta-row:first-child{border-top:0}
+  .cta-row span{color:rgba(250,247,242,.6)}
+  .cta-row b{font-weight:600}
+
+
+  /* ---------- города и карта ---------- */
+  .cities{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:stretch}
+  .city-list{display:flex;flex-direction:column;gap:8px}
+  .city{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);
+    font-family:"Comfortaa",sans-serif;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;
+    transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease-out),box-shadow .3s var(--ease);
+  }
+  .city .ms{font-size:18px;color:var(--ink-3);transition:transform .3s var(--ease),color .25s}
+  .city:hover{border-color:var(--line-strong);transform:translateX(3px)}
+  .city[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 14px 28px -18px rgba(35,27,21,.8)}
+  .city[aria-pressed="true"] .ms{color:#e88a5c;transform:translateX(2px)}
+  .city small{display:block;font-size:11px;font-weight:500;opacity:.65;margin-top:2px}
+  .map-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .map-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .map-note{font-size:12px;color:var(--ink-3);padding-left:4px}
+  .map-card{position:relative;flex:1;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-big);min-height:440px}
+  .map-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.92) contrast(1.02);transition:opacity .35s var(--ease)}
+  .map-card.fading iframe{opacity:0}
+  .map-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -16px rgba(35,27,21,.5);backdrop-filter:blur(6px)}
+  .map-pill .ms{font-size:17px;color:var(--accent)}
+  .map-pill a{text-decoration:none;color:var(--accent);font-weight:600;border-bottom:1px solid transparent;transition:border-color .2s}
+  .map-pill a:hover{border-color:var(--accent)}
+  @media (max-width:1080px){
+    .cities{grid-template-columns:1fr}
+    .city-list{flex-direction:row;flex-wrap:wrap}
+    .city{width:auto;flex:0 0 auto;padding:12px 16px}
+    .city small{display:none}
+    .map-card{min-height:360px}
+  }
+  /* ---------- контакты ---------- */
+  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .contact{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;transition:box-shadow .4s var(--ease),transform .4s var(--ease-out)}
+  .contact:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .contact h3{font-size:20px;margin-bottom:16px}
+  .row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
+  .row span{color:var(--ink-2);display:inline-flex;align-items:center;gap:8px}
+  .row .ms{font-size:17px;color:var(--accent)}
+  .row a{text-decoration:none;border-bottom:1px solid var(--line-strong);transition:border-color .2s,color .2s}
+  .row a:hover{color:var(--accent);border-color:var(--accent)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 38px;font-size:12px;color:var(--ink-3);position:relative;z-index:2}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot b{font-weight:600;color:var(--ink-2)}
+
+  @media (max-height:760px){
+    .scroll-hint{display:none}
+    .hero{padding-top:110px}
+  }
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .collage{height:440px;min-height:0;max-width:520px}
+    .sec-top{grid-template-columns:1fr}
+    .sec-top .lead{justify-self:start}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(n+3){border-top:1px solid var(--line);margin-top:26px}
+    .menu-grid{grid-template-columns:repeat(3,1fr)}
+    .cta{grid-template-columns:1fr}
+    .contacts{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    nav.main{display:none}
+    .burger{display:inline-flex}
+    .head-in{padding:14px 20px}
+    header.scrolled .head-in{padding:10px 20px}
+    .container{padding:0 20px}
+    .hero{padding:110px 0 60px}
+    section.block{padding:74px 0}
+    .menu-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .watermark{font-size:22px;gap:80px 50px}
+    .ph-badge{width:96px;height:96px}
+    .ph-badge .core{font-size:19px}
+  }
+  @media (max-width:420px){
+    .menu-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .reveal,.up{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="watermark" aria-hidden="true">
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+  <span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span><span>Hoover_Nsaii</span>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<div class="wrap">
+<header id="header">
+  <div class="head-in">
+    <a href="#top" class="logo"><img src="assets/logo-word.png" alt="Balance Coffee"><span>Нальчик</span></a>
+    <nav class="main">
+      <a href="#about">О кофейне</a>
+      <a href="#menu">Меню</a>
+      <a href="#cities">Города</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-primary" href="https://t.me/+79280818632" target="_blank" rel="noopener noreferrer" aria-label="Наш Telegram">Telegram <svg class="tg-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span class="ms" id="burgerIcon">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">О кофейне</a>
+  <a href="#menu">Меню</a>
+  <a href="#cities">Города</a>
+  <a href="#contacts">Контакты</a>
+  <a class="btn btn-primary" href="https://t.me/+79280818632" target="_blank" rel="noopener noreferrer" aria-label="Наш Telegram"><svg class="tg-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg> Написать в Telegram</a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-word" id="heroWord" aria-hidden="true">BALANCE</div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="balance up">Кофейня в Нальчике</div>
+        <h1 class="up d1">Кофе,<br>который держит<br><span class="accent">баланс</span></h1>
+        <p class="lead up d2">Эспрессо, фильтр, капучино и авторские напитки на зерне собственной обжарки. Завтраки — до 16:00, кофе с собой — весь день.</p>
+        <div class="hero-cta up d3">
+          <a class="btn btn-accent" href="#menu">Смотреть меню
+            <span class="ms arr">arrow_forward</span>
+          </a>
+          <a class="btn btn-secondary" href="https://t.me/+79280818632" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+        <div class="meta-line up d4">
+          <span><span class="ms">schedule</span>Ежедневно, 08:00–23:00</span><i></i>
+          <span><span class="ms">delivery_dining</span>Доставка с 8:00 до 23:00</span><i></i>
+          <span><span class="ms">call</span>+7 928 081-86-32</span>
+        </div>
+      </div>
+
+      <div class="collage" id="collage" aria-label="Напитки Balance Coffee">
+        <figure class="ph ph-main" data-depth="14" data-rot="-2">
+          <img src="assets/cappuccino.jpg" alt="Капучино с латте-артом">
+          <figcaption class="tag"><b>Капучино</b><span>250 ₽</span></figcaption>
+        </figure>
+        <figure class="ph ph-a" data-depth="26" data-rot="3">
+          <img src="assets/bumble.png" alt="Бамбл апельсин на соке">
+          <figcaption class="tag"><b>Бамбл</b><span>330 ₽</span></figcaption>
+        </figure>
+        <figure class="ph ph-b" data-depth="34" data-rot="-4">
+          <img src="assets/matcha.png" alt="Матча-латте">
+          <figcaption class="tag"><b>Матча-латте</b><span>340 ₽</span></figcaption>
+        </figure>
+        <div class="ph-badge" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <defs><path id="circ" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+            <text font-family="Comfortaa,sans-serif" font-size="11.5" font-weight="600" fill="#231b15" letter-spacing="2.2">
+              <textPath href="#circ">SPECIALTY COFFEE • С 8:00 ДО 23:00 • НАЛЬЧИК • </textPath>
+            </text>
+          </svg>
+          <span class="core">BC</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Листай</span><i></i></div>
+  </section>
+
+  <!-- БЕГУЩАЯ СТРОКА -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Свежая обжарка <em>✦</em> Specialty-кофе <em>✦</em> Завтраки до 16:00 <em>✦</em> Кофе с собой <em>✦</em> Доставка 8:00–23:00 <em>✦</em> Нальчик <em>✦</em></span>
+      <span>Свежая обжарка <em>✦</em> Specialty-кофе <em>✦</em> Завтраки до 16:00 <em>✦</em> Кофе с собой <em>✦</em> Доставка 8:00–23:00 <em>✦</em> Нальчик <em>✦</em></span>
+    </div>
+  </div>
+
+  <!-- МАНИФЕСТ -->
+  <section class="statement">
+    <div class="container reveal">
+      <p class="big">Баланс — это когда <em>зерно</em>, <em>молоко</em> и настроение совпадают</p>
+      <p class="small">Так мы и назвали кофейню</p>
+    </div>
+  </section>
+
+  <!-- О КОФЕЙНЕ -->
+  <section class="block" id="about">
+    <div class="container">
+      <div class="sec-top reveal">
+        <div>
+          <div class="balance">О кофейне</div>
+          <h2>Утро начинается<br>с правильной чашки</h2>
+        </div>
+        <p class="lead">Собираем меню из того, что сами любим пить: классический эспрессо, фильтр, матча и сезонные напитки. Завтраки готовим до 16:00, десерты — весь день.</p>
+      </div>
+      <div class="facts" id="facts">
+        <div class="fact reveal">
+          <span class="n">01</span>
+          <h3>Своя обжарка</h3>
+          <p>Классика и спешелти-лоты для эспрессо и фильтра.</p>
+        </div>
+        <div class="fact reveal">
+          <span class="n">02</span>
+          <h3>Завтраки до 16:00</h3>
+          <p>Сырники, каши, вафли, роти и бриоши с сёмгой.</p>
+        </div>
+        <div class="fact reveal">
+          <span class="n">03</span>
+          <h3>Кофе с собой</h3>
+          <p>Напишите в Telegram — соберём заказ к вашему приходу.</p>
+        </div>
+        <div class="fact reveal">
+          <span class="n">04</span>
+          <h3>Доставка</h3>
+          <p>Привезём напитки и завтраки домой или в офис с 8:00 до 23:00.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <div class="gallery" aria-hidden="true">
+    <div class="gal-row">
+      <img src="assets/cappuccino.jpg" alt=""><img src="assets/raf.png" alt=""><img src="assets/bumble.png" alt=""><img src="assets/waffle.png" alt=""><img src="assets/matcha.png" alt=""><img src="assets/croissant-almond.png" alt=""><img src="assets/espresso.jpg" alt=""><img src="assets/breakfast-balance.png" alt="">
+    </div>
+    <div class="gal-row rev">
+      <img src="assets/ice-latte.png" alt=""><img src="assets/syrniki.png" alt=""><img src="assets/flatwhite.jpg" alt=""><img src="assets/cake.jpg" alt=""><img src="assets/ice-matcha.png" alt=""><img src="assets/brioche.png" alt=""><img src="assets/latte.jpg" alt=""><img src="assets/roti.png" alt="">
+    </div>
+  </div>
+
+  <!-- МЕНЮ -->
+  <section class="block" id="menu">
+    <div class="container">
+      <div class="menu-head reveal">
+        <div>
+          <div class="balance">Меню</div>
+          <h2>Что сегодня пьём</h2>
+        </div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" aria-selected="true" data-cat="drinks">Напитки</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="breakfast">Завтраки</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="desserts">Десерты</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menuGrid" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" id="promo" style="padding-top:0">
+    <div class="container">
+      <div class="cta reveal">
+        <div>
+          <div class="balance">Заказ к приходу</div>
+          <h2>Напишите в Telegram —<br>заказ будет ждать <em>на стойке</em></h2>
+          <p class="lead">Достаточно написать за 10 минут до прихода. Оплата картой, наличными или по СБП.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://t.me/+79280818632" target="_blank" rel="noopener noreferrer" aria-label="Наш Telegram"><svg class="tg-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg> Написать в Telegram</a>
+            <a class="btn btn-secondary" href="tel:+79280818632">+7 928 081-86-32</a>
+          </div>
+        </div>
+        <div class="cta-side">
+          <div class="cta-row"><span>Часы работы</span><b>08:00–23:00</b></div>
+          <div class="cta-row"><span>Кофе с собой</span><b>любой напиток</b></div>
+          <div class="cta-row"><span>Доставка</span><b>с 8:00 до 23:00</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ГОРОДА -->
+  <section class="block" id="cities" style="padding-top:0">
+    <div class="container">
+      <div class="sec-top reveal" style="grid-template-columns:1fr">
+        <div>
+          <div class="balance">Города</div>
+          <h2>Balance Coffee рядом с вами</h2>
+        </div>
+      </div>
+      <div class="cities reveal">
+        <div class="city-list" id="cityList" role="group" aria-label="Выбор города">
+          <button class="city" type="button" data-city="Нальчик" aria-pressed="true">Нальчик <span class="ms">arrow_forward</span></button>
+          <button class="city" type="button" data-city="Владикавказ" aria-pressed="false">Владикавказ <span class="ms">arrow_forward</span></button>
+          <button class="city" type="button" data-city="Ставрополь" aria-pressed="false">Ставрополь <span class="ms">arrow_forward</span></button>
+          <button class="city" type="button" data-city="Ростов-на-Дону" aria-pressed="false">Ростов-на-Дону <span class="ms">arrow_forward</span></button>
+          <button class="city" type="button" data-city="Сочи" aria-pressed="false">Сочи <span class="ms">arrow_forward</span></button>
+          <button class="city" type="button" data-city="Самара" aria-pressed="false">Самара <span class="ms">arrow_forward</span></button>
+        </div>
+        <div class="map-col">
+          <div class="map-head">
+            <span class="map-pill"><span class="ms">location_on</span><span id="mapCity">Нальчик</span></span>
+            <span class="map-pill"><a id="mapLink" href="https://yandex.ru/maps/?text=%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%20%D0%BA%D0%BE%D1%84%D0%B5%20%D0%9D%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></span>
+          </div>
+          <div class="map-card" id="mapCard">
+            <iframe id="mapFrame" title="Balance Coffee на карте" loading="lazy" allowfullscreen
+              src="https://yandex.ru/map-widget/v1/?text=%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%20%D0%BA%D0%BE%D1%84%D0%B5%20%D0%9D%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA&z=13"></iframe>
+          </div>
+          <div class="map-note">На карте — все точки Balance Coffee в выбранном городе</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="block" id="contacts" style="padding-top:0">
+    <div class="container">
+      <div class="sec-top reveal" style="grid-template-columns:1fr">
+        <div>
+          <div class="balance">Контакты</div>
+          <h2>Ждём вас в Balance Coffee</h2>
+        </div>
+      </div>
+      <div class="contacts">
+        <div class="contact reveal">
+          <h3>Связаться</h3>
+          <div class="row"><span><span class="ms">call</span>Телефон</span><a href="tel:+79280818632">+7 928 081-86-32</a></div>
+          <div class="row"><span><span class="ms">send</span>Telegram</span><a href="https://t.me/+79280818632" target="_blank" rel="noopener">Написать в Telegram</a></div>
+          <div class="row"><span><span class="ms">location_on</span>Город</span><span>Нальчик</span></div>
+        </div>
+        <div class="contact reveal">
+          <h3>Часы работы</h3>
+          <div class="row"><span><span class="ms">schedule</span>Ежедневно</span><span>08:00–23:00</span></div>
+          <div class="row"><span><span class="ms">restaurant</span>Завтраки</span><span>до 16:00</span></div>
+          <div class="row"><span><span class="ms">delivery_dining</span>Доставка</span><span>с 8:00 до 23:00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Balance Coffee · Нальчик</span>
+    <span>Дизайн и разработка — <b>Hoover_Nsaii</b></span>
+  </div>
+</footer>
+</div>
+
+<script>
+(() => {
+  const MENU = {
+    drinks: [
+      { name: "Эспрессо классик / спешл", price: "230 / 280 ₽", img: "espresso.jpg" },
+      { name: "Фильтр-кофе классик", price: "250 / 280 / 350 ₽", img: "filter.jpg" },
+      { name: "Капучино 200 / 300 мл", price: "250 / 290 ₽", img: "cappuccino.jpg" },
+      { name: "Американо", price: "240 / 290 ₽", img: "americano.jpg" },
+      { name: "Воронка V-60", price: "290 ₽", img: "v60.jpg" },
+      { name: "Флэт Уайт", price: "260 ₽", img: "flatwhite.jpg" },
+      { name: "Латте", price: "290 / 360 ₽", img: "latte.jpg" },
+      { name: "Раф", price: "380 ₽", img: "raf.png" },
+      { name: "Раф малина", price: "420 ₽", img: "raf-raspberry.png" },
+      { name: "Матча-латте", price: "340 / 430 ₽", img: "matcha.png" },
+      { name: "Айс матча-латте", price: "340 / 430 ₽", img: "ice-matcha.png" },
+      { name: "Бамбл апельсин на соке", price: "330 / 430 ₽", img: "bumble.png" },
+      { name: "Айс-латте", price: "290 / 360 ₽", img: "ice-latte.png" },
+      { name: "Какао", price: "240 / 290 ₽", img: "cocoa.jpg" }
+    ],
+    breakfast: [
+      { name: "Завтрак Balance", price: "580 ₽", img: "breakfast-balance.png" },
+      { name: "Белковый завтрак", price: "580 ₽", img: "breakfast-protein.png" },
+      { name: "Фермерский завтрак", price: "520 ₽", img: "breakfast-farm.png" },
+      { name: "Роти с сёмгой, авокадо и творожным сыром", price: "520 ₽", img: "roti.png" },
+      { name: "Бриошь с сёмгой, яйцом и гуакамоле", price: "590 ₽", img: "brioche.png" },
+      { name: "Овсяная каша с бананом и миндальной пастой", price: "250 ₽", img: "porridge.png" },
+      { name: "Венская вафля с шоколадом, бананом и ягодами", price: "420 ₽", img: "waffle.png" },
+      { name: "Сырники со сметаной", price: "400 ₽", img: "syrniki.png" },
+      { name: "Гранола с йогуртом, манго и семенами чиа", price: "360 ₽", img: "granola.png" }
+    ],
+    desserts: [
+      { name: "Шоколадный торт", price: "350 ₽", img: "cake.jpg" },
+      { name: "Пирожное картошка", price: "210 ₽", img: "potato.jpg" },
+      { name: "Японский рулет", price: "320 ₽", img: "roll.png" },
+      { name: "Круассан миндальный", price: "330 ₽", img: "croissant-almond.png" },
+      { name: "Круассан смородина-ваниль", price: "330 ₽", img: "croissant-currant.png" }
+    ]
+  }
+
+  const grid = document.getElementById("menuGrid")
+  const tabs = document.getElementById("tabs")
+
+  function renderMenu(cat) {
+    grid.innerHTML = ""
+    MENU[cat].forEach((item, i) => {
+      const el = document.createElement("article")
+      el.className = "dish"
+      el.style.animationDelay = (i * 45) + "ms"
+      el.innerHTML = `
+        <div class="dish-img">
+          <img src="assets/${item.img}" alt="${item.name}" loading="lazy">
+        </div>
+        <div class="dish-body">
+          <h3>${item.name}</h3>
+          <span class="dish-price">${item.price}</span>
+        </div>`
+      grid.appendChild(el)
+    })
+  }
+  renderMenu("drinks")
+
+  tabs.addEventListener("click", e => {
+    const btn = e.target.closest(".tab")
+    if (!btn) return
+    tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t === btn)))
+    renderMenu(btn.dataset.cat)
+  })
+
+  /* появление секций */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target) }
+    })
+  }, { threshold: .15 })
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el))
+
+  /* шапка */
+  const header = document.getElementById("header")
+  const heroWord = document.getElementById("heroWord")
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 30)
+    if (heroWord) heroWord.style.transform = `translateX(-50%) translateY(${window.scrollY * -0.18}px)`
+  }
+  onScroll()
+  window.addEventListener("scroll", onScroll, { passive: true })
+
+  /* мобильное меню */
+  const burger = document.getElementById("burger")
+  const mm = document.getElementById("mobileMenu")
+  const burgerIcon = document.getElementById("burgerIcon")
+  burger.addEventListener("click", () => {
+    const open = mm.classList.toggle("open")
+    document.body.style.overflow = open ? "hidden" : ""
+    if (burgerIcon) burgerIcon.textContent = open ? "close" : "menu"
+  })
+  mm.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    mm.classList.remove("open"); document.body.style.overflow = ""
+    if (burgerIcon) burgerIcon.textContent = "menu"
+  }))
+
+  /* параллакс коллажа и курсор */
+  const collage = document.getElementById("collage")
+  const cursor = document.getElementById("cursor")
+  const phs = collage ? [...collage.querySelectorAll(".ph")] : []
+  let tx = 0, ty = 0, cx = 0, cy = 0
+
+  window.addEventListener("mousemove", e => {
+    if (cursor) { cursor.style.opacity = 1; cursor.style.left = e.clientX + "px"; cursor.style.top = e.clientY + "px" }
+    if (!collage) return
+    const r = collage.getBoundingClientRect()
+    tx = (e.clientX - r.left) / r.width - .5
+    ty = (e.clientY - r.top) / r.height - .5
+  }, { passive: true })
+  document.addEventListener("mouseleave", () => { if (cursor) cursor.style.opacity = 0 })
+
+  function loop() {
+    cx += (tx - cx) * .07
+    cy += (ty - cy) * .07
+    phs.forEach(ph => {
+      const d = +ph.dataset.depth
+      const rot = ph.dataset.rot || 0
+      ph.style.transform = `translate3d(${(-cx * d).toFixed(2)}px, ${(-cy * d).toFixed(2)}px, 0) rotate(${rot}deg)`
+    })
+    requestAnimationFrame(loop)
+  }
+  if (window.matchMedia("(pointer:fine)").matches) loop()
+
+
+  /* карта: выбор города */
+  const cityList = document.getElementById("cityList")
+  const mapCard = document.getElementById("mapCard")
+  const mapFrame = document.getElementById("mapFrame")
+  const mapCity = document.getElementById("mapCity")
+  const mapLink = document.getElementById("mapLink")
+  if (cityList && mapFrame) {
+    cityList.addEventListener("click", e => {
+      const btn = e.target.closest(".city")
+      if (!btn || btn.getAttribute("aria-pressed") === "true") return
+      const city = btn.dataset.city
+      cityList.querySelectorAll(".city").forEach(b => b.setAttribute("aria-pressed", String(b === btn)))
+      mapCard.classList.add("fading")
+      setTimeout(() => {
+        const q = encodeURIComponent("Баланс кофе " + city)
+        mapFrame.src = "https://yandex.ru/map-widget/v1/?text=" + q + "&z=13"
+        mapLink.href = "https://yandex.ru/maps/?text=" + q
+        mapCity.textContent = city
+        mapCard.classList.remove("fading")
+      }, 280)
+    })
+  }
+
+  /* плавные якоря */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", e => {
+      const id = a.getAttribute("href")
+      if (!id || id === "#" || id === "#top") return
+      const el = document.querySelector(id)
+      if (!el) return
+      e.preventDefault()
+      el.scrollIntoView({ behavior: "smooth", block: "start" })
+    })
+  })
+})()
+</script>
+</body>
+</html>
+
+
+
+
+
