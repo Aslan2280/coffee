@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -323,6 +323,88 @@
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
     .reveal,.up{opacity:1;transform:none}
   }
+
+  /* ---------- мобильная оптимизация ---------- */
+  @media (max-width:760px){
+    .logo span{display:none}
+    .head-actions .btn{display:none}
+    .head-in{padding:12px 16px}
+    header.scrolled .head-in{padding:10px 16px}
+    .container{padding:0 16px}
+    .hero{padding:92px 0 36px}
+    section.block{padding:56px 0}
+    .collage{height:330px}
+    .ph-badge{width:80px;height:80px;left:-2px;bottom:2%}
+    .ph-badge .core{font-size:16px}
+    .hero-copy h1{font-size:clamp(36px,10.4vw,52px)}
+    .hero-copy .lead{margin:18px 0 22px;font-size:14px}
+    .hero-cta{gap:10px}
+    .hero-cta .btn{height:44px;padding:0 16px;font-size:13px}
+    .meta-line{font-size:12px;gap:8px 12px;margin-top:20px}
+    .meta-line i{display:none}
+    .statement{padding:48px 0 14px}
+    .statement .big{font-size:clamp(23px,6.4vw,34px)}
+    .marquee{padding:12px 0}
+    .marquee span{font-size:17px;gap:26px}
+    .marquee-track{gap:26px}
+    .gallery{padding-top:4px}
+    .gal-row{gap:10px;margin-bottom:10px}
+    .gallery img{height:132px;border-radius:14px}
+    .sec-top{gap:14px;margin-bottom:28px}
+    .menu-head{gap:12px;margin-bottom:16px}
+    .tabs{width:100%;padding:4px;gap:4px}
+    .tab{flex:1;padding:0 6px;height:40px;font-size:12.5px}
+    .menu-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px}
+    .dish{border-radius:14px}
+    .dish-body{padding:10px 12px 12px;gap:6px}
+    .dish-body h3{font-size:12.5px;line-height:1.35}
+    .dish-price{font-size:11px}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .fact{padding:20px 12px 6px}
+    .fact:first-child{padding-left:0}
+    .fact h3{margin:20px 0 6px;font-size:15px}
+    .fact p{font-size:13px}
+    .cta{padding:24px 20px;gap:22px;border-radius:22px}
+    .cta h2{font-size:27px}
+    .cta .lead{font-size:14px;margin-bottom:20px}
+    .cta-row{font-size:13px;padding:12px 0}
+    .contacts{gap:12px}
+    .contact{padding:20px;border-radius:16px}
+    .contact h3{font-size:17px}
+    .row{font-size:13px;padding:12px 0;gap:12px}
+    .map-pill{font-size:11.5px;padding:8px 10px}
+    .map-head{gap:6px}
+    .map-card{min-height:300px;border-radius:18px}
+    .city-list{gap:6px}
+    .city{padding:10px 12px;font-size:13px;border-radius:12px}
+    .ph-main .tag,.ph .tag{font-size:11px;padding:6px 9px}
+    footer{padding:22px 0 28px}
+  }
+  @media (max-width:420px){
+    .menu-grid{grid-template-columns:repeat(2,1fr) !important}
+    .dish-body{padding:9px 10px 11px}
+    .dish-body h3{font-size:11.5px}
+    .dish-price{font-size:10.5px}
+  }
+
+  /* ---------- компактное меню на телефоне: строки с миниатюрой ---------- */
+  @media (max-width:760px){
+    .menu-grid{grid-template-columns:1fr !important;gap:8px}
+    .dish{flex-direction:row;align-items:stretch;border-radius:14px}
+    .dish-img{width:92px;height:92px;min-width:92px;flex:none;aspect-ratio:auto}
+    .dish-body{padding:9px 14px;gap:4px;justify-content:center}
+    .dish-body h3{font-size:13.5px;line-height:1.3;padding-right:4px}
+    .dish-price{font-size:12px}
+    .dish:hover{transform:none}
+    .menu-head{margin-bottom:12px}
+  }
+  @media (max-width:420px){
+    .menu-grid{grid-template-columns:1fr !important}
+    .dish-img{width:84px;height:84px;min-width:84px}
+    .dish-body{padding:8px 12px}
+    .dish-body h3{font-size:12.5px}
+    .dish-price{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -389,15 +471,15 @@
 
       <div class="collage" id="collage" aria-label="Напитки Balance Coffee">
         <figure class="ph ph-main" data-depth="14" data-rot="-2">
-          <img src="assets/cappuccino.jpg" alt="Капучино с латте-артом">
+          <img src="assets/cappuccino.webp" alt="Капучино с латте-артом">
           <figcaption class="tag"><b>Капучино</b><span>250 ₽</span></figcaption>
         </figure>
         <figure class="ph ph-a" data-depth="26" data-rot="3">
-          <img src="assets/bumble.png" alt="Бамбл апельсин на соке">
+          <img src="assets/bumble.webp" alt="Бамбл апельсин на соке">
           <figcaption class="tag"><b>Бамбл</b><span>330 ₽</span></figcaption>
         </figure>
         <figure class="ph ph-b" data-depth="34" data-rot="-4">
-          <img src="assets/matcha.png" alt="Матча-латте">
+          <img src="assets/matcha.webp" alt="Матча-латте">
           <figcaption class="tag"><b>Матча-латте</b><span>340 ₽</span></figcaption>
         </figure>
         <div class="ph-badge" aria-hidden="true">
@@ -468,10 +550,10 @@
   <!-- ГАЛЕРЕЯ -->
   <div class="gallery" aria-hidden="true">
     <div class="gal-row">
-      <img src="assets/cappuccino.jpg" alt=""><img src="assets/raf.png" alt=""><img src="assets/bumble.png" alt=""><img src="assets/waffle.png" alt=""><img src="assets/matcha.png" alt=""><img src="assets/croissant-almond.png" alt=""><img src="assets/espresso.jpg" alt=""><img src="assets/breakfast-balance.png" alt="">
+      <img src="assets/cappuccino.webp" alt=""><img src="assets/raf.webp" alt=""><img src="assets/bumble.webp" alt=""><img src="assets/waffle.webp" alt=""><img src="assets/matcha.webp" alt=""><img src="assets/croissant-almond.webp" alt=""><img src="assets/espresso.webp" alt=""><img src="assets/breakfast-balance.webp" alt="">
     </div>
     <div class="gal-row rev">
-      <img src="assets/ice-latte.png" alt=""><img src="assets/syrniki.png" alt=""><img src="assets/flatwhite.jpg" alt=""><img src="assets/cake.jpg" alt=""><img src="assets/ice-matcha.png" alt=""><img src="assets/brioche.png" alt=""><img src="assets/latte.jpg" alt=""><img src="assets/roti.png" alt="">
+      <img src="assets/ice-latte.webp" alt=""><img src="assets/syrniki.webp" alt=""><img src="assets/flatwhite.webp" alt=""><img src="assets/cake.webp" alt=""><img src="assets/ice-matcha.webp" alt=""><img src="assets/brioche.webp" alt=""><img src="assets/latte.webp" alt=""><img src="assets/roti.webp" alt="">
     </div>
   </div>
 
@@ -588,38 +670,38 @@
 (() => {
   const MENU = {
     drinks: [
-      { name: "Эспрессо классик / спешл", price: "230 / 280 ₽", img: "espresso.jpg" },
-      { name: "Фильтр-кофе классик", price: "250 / 280 / 350 ₽", img: "filter.jpg" },
-      { name: "Капучино 200 / 300 мл", price: "250 / 290 ₽", img: "cappuccino.jpg" },
-      { name: "Американо", price: "240 / 290 ₽", img: "americano.jpg" },
-      { name: "Воронка V-60", price: "290 ₽", img: "v60.jpg" },
-      { name: "Флэт Уайт", price: "260 ₽", img: "flatwhite.jpg" },
-      { name: "Латте", price: "290 / 360 ₽", img: "latte.jpg" },
-      { name: "Раф", price: "380 ₽", img: "raf.png" },
-      { name: "Раф малина", price: "420 ₽", img: "raf-raspberry.png" },
-      { name: "Матча-латте", price: "340 / 430 ₽", img: "matcha.png" },
-      { name: "Айс матча-латте", price: "340 / 430 ₽", img: "ice-matcha.png" },
-      { name: "Бамбл апельсин на соке", price: "330 / 430 ₽", img: "bumble.png" },
-      { name: "Айс-латте", price: "290 / 360 ₽", img: "ice-latte.png" },
-      { name: "Какао", price: "240 / 290 ₽", img: "cocoa.jpg" }
+      { name: "Эспрессо классик / спешл", price: "230 / 280 ₽", img: "espresso.webp" },
+      { name: "Фильтр-кофе классик", price: "250 / 280 / 350 ₽", img: "filter.webp" },
+      { name: "Капучино 200 / 300 мл", price: "250 / 290 ₽", img: "cappuccino.webp" },
+      { name: "Американо", price: "240 / 290 ₽", img: "americano.webp" },
+      { name: "Воронка V-60", price: "290 ₽", img: "v60.webp" },
+      { name: "Флэт Уайт", price: "260 ₽", img: "flatwhite.webp" },
+      { name: "Латте", price: "290 / 360 ₽", img: "latte.webp" },
+      { name: "Раф", price: "380 ₽", img: "raf.webp" },
+      { name: "Раф малина", price: "420 ₽", img: "raf-raspberry.webp" },
+      { name: "Матча-латте", price: "340 / 430 ₽", img: "matcha.webp" },
+      { name: "Айс матча-латте", price: "340 / 430 ₽", img: "ice-matcha.webp" },
+      { name: "Бамбл апельсин на соке", price: "330 / 430 ₽", img: "bumble.webp" },
+      { name: "Айс-латте", price: "290 / 360 ₽", img: "ice-latte.webp" },
+      { name: "Какао", price: "240 / 290 ₽", img: "cocoa.webp" }
     ],
     breakfast: [
-      { name: "Завтрак Balance", price: "580 ₽", img: "breakfast-balance.png" },
-      { name: "Белковый завтрак", price: "580 ₽", img: "breakfast-protein.png" },
-      { name: "Фермерский завтрак", price: "520 ₽", img: "breakfast-farm.png" },
-      { name: "Роти с сёмгой, авокадо и творожным сыром", price: "520 ₽", img: "roti.png" },
-      { name: "Бриошь с сёмгой, яйцом и гуакамоле", price: "590 ₽", img: "brioche.png" },
-      { name: "Овсяная каша с бананом и миндальной пастой", price: "250 ₽", img: "porridge.png" },
-      { name: "Венская вафля с шоколадом, бананом и ягодами", price: "420 ₽", img: "waffle.png" },
-      { name: "Сырники со сметаной", price: "400 ₽", img: "syrniki.png" },
-      { name: "Гранола с йогуртом, манго и семенами чиа", price: "360 ₽", img: "granola.png" }
+      { name: "Завтрак Balance", price: "580 ₽", img: "breakfast-balance.webp" },
+      { name: "Белковый завтрак", price: "580 ₽", img: "breakfast-protein.webp" },
+      { name: "Фермерский завтрак", price: "520 ₽", img: "breakfast-farm.webp" },
+      { name: "Роти с сёмгой, авокадо и творожным сыром", price: "520 ₽", img: "roti.webp" },
+      { name: "Бриошь с сёмгой, яйцом и гуакамоле", price: "590 ₽", img: "brioche.webp" },
+      { name: "Овсяная каша с бананом и миндальной пастой", price: "250 ₽", img: "porridge.webp" },
+      { name: "Венская вафля с шоколадом, бананом и ягодами", price: "420 ₽", img: "waffle.webp" },
+      { name: "Сырники со сметаной", price: "400 ₽", img: "syrniki.webp" },
+      { name: "Гранола с йогуртом, манго и семенами чиа", price: "360 ₽", img: "granola.webp" }
     ],
     desserts: [
-      { name: "Шоколадный торт", price: "350 ₽", img: "cake.jpg" },
-      { name: "Пирожное картошка", price: "210 ₽", img: "potato.jpg" },
-      { name: "Японский рулет", price: "320 ₽", img: "roll.png" },
-      { name: "Круассан миндальный", price: "330 ₽", img: "croissant-almond.png" },
-      { name: "Круассан смородина-ваниль", price: "330 ₽", img: "croissant-currant.png" }
+      { name: "Шоколадный торт", price: "350 ₽", img: "cake.webp" },
+      { name: "Пирожное картошка", price: "210 ₽", img: "potato.webp" },
+      { name: "Японский рулет", price: "320 ₽", img: "roll.webp" },
+      { name: "Круассан миндальный", price: "330 ₽", img: "croissant-almond.webp" },
+      { name: "Круассан смородина-ваниль", price: "330 ₽", img: "croissant-currant.webp" }
     ]
   }
 
